@@ -1,6 +1,15 @@
 # HIGH MATTER
 
-> **Tactical Code Compilation Defense** — A single-file HTML5 arcade typing and coding-defense game with 135 built-in missions across 9 programming languages.
+[![Deploy to GitHub Pages](https://img.shields.io/badge/Deploy%20to%20GitHub%20Pages-live-2ea44f?logo=github&logoColor=white)](https://cappuccino-san.github.io/High-Matter/)
+![HTML5](https://img.shields.io/badge/html5-Canvas%202D-E34F26?logo=html5&logoColor=white)
+![JavaScript](https://img.shields.io/badge/javascript-ES6%2B-d97706?logo=javascript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/tailwindcss-CDN-06B6D4?logo=tailwindcss&logoColor=white)
+![Missions](https://img.shields.io/badge/missions-135-3776AB)
+![Languages](https://img.shields.io/badge/languages-9-8b5cf6) \
+[![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
+![Architecture](https://img.shields.io/badge/Architecture-Zero%20Dependencies%20%7C%20Single%20HTML-1e4e79)
+
+**HIGH MATTER** is a single-file HTML5 tactical code-compilation defense game with 135 built-in missions across 9 programming languages.
 
 Intercept incoming alien code packets by typing each program line in strict sequence. Protect your three orbital bases (**Alpha, Beta, Gamma**), charge tactical abilities with combos, and watch your code assemble and compile live in the terminal.
 
@@ -9,15 +18,27 @@ Intercept incoming alien code packets by typing each program line in strict sequ
 ## Features
 
 - **135 Built-In Missions Across 9 Languages** (15 missions each):
-  - **Python** · **JavaScript** · **TypeScript** · **C** · **C++** · **SQL** · **Rust** · **Go** · **Bash**
+
+  ![Python](https://img.shields.io/badge/python-15-3776AB?logo=python&logoColor=white)
+  ![JavaScript](https://img.shields.io/badge/javascript-15-d97706?logo=javascript&logoColor=white)
+  ![TypeScript](https://img.shields.io/badge/typescript-15-3178C6?logo=typescript&logoColor=white)
+  ![C](https://img.shields.io/badge/c-15-5C6BC0?logo=c&logoColor=white)
+  ![C++](https://img.shields.io/badge/c%2B%2B-15-00599C?logo=cplusplus&logoColor=white)
+  ![SQL](https://img.shields.io/badge/sql-15-4479A1?logo=sqlite&logoColor=white)
+  ![Rust](https://img.shields.io/badge/rust-15-dea584?logo=rust&logoColor=white)
+  ![Go](https://img.shields.io/badge/go-15-00ADD8?logo=go&logoColor=white)
+  ![Bash](https://img.shields.io/badge/bash-15-4EAA25?logo=gnubash&logoColor=white)
+
 - **Guided Curriculum Playlists & Filters**: Search and filter by language, difficulty (`Easy`, `Medium`, `Hard`), uncleared status, or curated tracks (*Interview Prep*, *Systems & Memory*, *SQL Mastery*, *Async & Concurrency*, *First-Day Foundations*).
 - **4 Animated Alien Ship Classes**: Line length and symbol density dynamically scale incoming threats:
+
   | Class | Speed | Score | Visual |
   | :--- | :--- | :--- | :--- |
   | **Interceptor Drone** | `1.15x` | `1.15x` | Fast amber scout (short lines) |
   | **Vanguard Invader** | `1.00x` | `1.00x` | Standard cyan invader |
   | **Armored Dreadnought** | `0.82x` | `1.50x` | Heavy fuchsia cruiser (`+8` bonus charge) |
   | **Overlord Mothership** | `0.72x` | `2.00x` | Crimson boss ship (`+16` bonus charge) |
+
 - **Multiple Gameplay Modes**:
   - **Standard** — Classic orbital defense using your configured speed, spawn interval, and base HP.
   - **Zen Study** — Zero-damage practice (`0.62x` fall speed; ships safely re-queue at the perimeter).
@@ -47,6 +68,7 @@ Intercept incoming alien code packets by typing each program line in strict sequ
 2. Open `index.html` (or `high_matter.html`) directly in any modern browser (Chrome, Firefox, Edge, Safari).
 
 ### Host on GitHub Pages
+
 1. Rename the HTML file to `index.html` in the root of your repository.
 2. Go to **Settings → Pages → Build and deployment**.
 3. Set **Source** to `Deploy from a branch`, select `main` and `/ (root)`, then click **Save**.
