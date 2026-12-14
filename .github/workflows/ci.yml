@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: HTML & JS Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate HTML structure and embedded JavaScript syntax
+        run: |
+          node -e '
+            const fs = require("fs");
+            const { execFileSync } = require("child_process");
+
+            const html = fs.readFileSync("high_matter.html", "utf8");
+            if (!html.includes("<!DOCTYPE html>") && !html.includes("<!doctype html>")) {
+              throw new Error("Missing DOCTYPE in high_matter.html");
+            }
+            if (!html.includes("<canvas")) {
+              throw new Error("Missing <canvas> element in high_matter.html");
+            }
+
+            const scriptRegex = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;
+            let match;
+            let count = 0;
+            while ((match = scriptRegex.exec(html)) !== null) {
+              const code = match[1].trim();
+              if (!code) continue;
+              count++;
+              const tmpFile = `/tmp/high_matter_script_${count}.js`;
+              fs.writeFileSync(tmpFile, code, "utf8");
+              execFileSync("node", ["--check", tmpFile], { stdio: "inherit" });
+            }
+            if (count === 0) {
+              throw new Error("No inline <script> blocks found in high_matter.html");
+            }
+            console.log(`Validated ${count} inline script block(s) with node --check.`);
+          '
+
+      - name: Verify mission catalog integrity
+        run: |
+          node -e '
+            const fs = require("fs");
+            const html = fs.readFileSync("high_matter.html", "utf8");
+            const expectedLanguages = ["python", "javascript", "typescript", "c", "cpp", "sql", "rust", "go", "bash"];
+            for (const lang of expectedLanguages) {
+              if (!html.toLowerCase().includes(lang)) {
+                throw new Error(`Expected language not found: ${lang}`);
+              }
+            }
+            console.log("Verified all 9 expected languages are present in high_matter.html.");
+          '
