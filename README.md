@@ -1,44 +1,30 @@
 # HIGH MATTER
 
-[![Deploy to GitHub Pages](https://img.shields.io/badge/Deploy%20to%20GitHub%20Pages-live-2ea44f?logo=github&logoColor=white)](https://cappuccino-san.github.io/High-Matter/)
-![HTML5](https://img.shields.io/badge/html5-Canvas%202D-E34F26?logo=html5&logoColor=white)
-![JavaScript](https://img.shields.io/badge/javascript-ES6%2B-d97706?logo=javascript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/tailwindcss-CDN-06B6D4?logo=tailwindcss&logoColor=white)
-![Missions](https://img.shields.io/badge/missions-135-3776AB)
-![Languages](https://img.shields.io/badge/languages-9-8b5cf6) \
-[![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
-![Architecture](https://img.shields.io/badge/Architecture-Zero%20Dependencies%20%7C%20Single%20HTML-1e4e79)
+[![CI](https://github.com/Cappuccino-san/High-Matter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Cappuccino-san/High-Matter/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Cappuccino-san/High-Matter)](https://github.com/Cappuccino-san/High-Matter/releases)
+[![HTML5 Canvas](https://img.shields.io/badge/HTML5-Canvas-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API)
+[![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![Platform](https://img.shields.io/badge/Platform-Browser%20%2F%20Web-0EA5E9)](https://github.com/Cappuccino-san/High-Matter)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**HIGH MATTER** is a single-file HTML5 tactical code-compilation defense game with 135 built-in missions across 9 programming languages.
+> **Tactical Code Compilation Defense** — A single-file HTML5 Canvas and vanilla JavaScript arcade typing and coding-defense game featuring 135 built-in missions across 9 programming languages.
 
 Intercept incoming alien code packets by typing each program line in strict sequence. Protect your three orbital bases (**Alpha, Beta, Gamma**), charge tactical abilities with combos, and watch your code assemble and compile live in the terminal.
 
 ---
 
-## Features
+## Key Systems & Features
 
 - **135 Built-In Missions Across 9 Languages** (15 missions each):
-
-  ![Python](https://img.shields.io/badge/python-15-3776AB?logo=python&logoColor=white)
-  ![JavaScript](https://img.shields.io/badge/javascript-15-d97706?logo=javascript&logoColor=white)
-  ![TypeScript](https://img.shields.io/badge/typescript-15-3178C6?logo=typescript&logoColor=white)
-  ![C](https://img.shields.io/badge/c-15-5C6BC0?logo=c&logoColor=white)
-  ![C++](https://img.shields.io/badge/c%2B%2B-15-00599C?logo=cplusplus&logoColor=white)
-  ![SQL](https://img.shields.io/badge/sql-15-4479A1?logo=sqlite&logoColor=white)
-  ![Rust](https://img.shields.io/badge/rust-15-dea584?logo=rust&logoColor=white)
-  ![Go](https://img.shields.io/badge/go-15-00ADD8?logo=go&logoColor=white)
-  ![Bash](https://img.shields.io/badge/bash-15-4EAA25?logo=gnubash&logoColor=white)
-
+  - **Python** · **JavaScript** · **TypeScript** · **C** · **C++** · **SQL** · **Rust** · **Go** · **Bash**
 - **Guided Curriculum Playlists & Filters**: Search and filter by language, difficulty (`Easy`, `Medium`, `Hard`), uncleared status, or curated tracks (*Interview Prep*, *Systems & Memory*, *SQL Mastery*, *Async & Concurrency*, *First-Day Foundations*).
 - **4 Animated Alien Ship Classes**: Line length and symbol density dynamically scale incoming threats:
-
   | Class | Speed | Score | Visual |
   | :--- | :--- | :--- | :--- |
   | **Interceptor Drone** | `1.15x` | `1.15x` | Fast amber scout (short lines) |
   | **Vanguard Invader** | `1.00x` | `1.00x` | Standard cyan invader |
   | **Armored Dreadnought** | `0.82x` | `1.50x` | Heavy fuchsia cruiser (`+8` bonus charge) |
   | **Overlord Mothership** | `0.72x` | `2.00x` | Crimson boss ship (`+16` bonus charge) |
-
 - **Multiple Gameplay Modes**:
   - **Standard** — Classic orbital defense using your configured speed, spawn interval, and base HP.
   - **Zen Study** — Zero-damage practice (`0.62x` fall speed; ships safely re-queue at the perimeter).
@@ -59,23 +45,15 @@ Intercept incoming alien code packets by typing each program line in strict sequ
 
 ## Quick Start
 
-**Zero build step, zero dependencies.** Everything lives in a single standalone `.html` file.
+**Zero build step, zero dependencies.** Everything lives in a single standalone `.html` file (`high_matter.html`).
 
 1. Clone or download this repository:
    ```bash
    git clone https://github.com/Cappuccino-san/High-Matter.git
    ```
-2. Open `index.html` (or `high_matter.html`) directly in any modern browser (Chrome, Firefox, Edge, Safari).
+2. Open `high_matter.html` directly in any modern browser (Chrome, Firefox, Edge, Safari).
 
-### Host on GitHub Pages
-
-1. Rename the HTML file to `index.html` in the root of your repository.
-2. Go to **Settings → Pages → Build and deployment**.
-3. Set **Source** to `Deploy from a branch`, select `main` and `/ (root)`, then click **Save**.
-
----
-
-## Controls & Shortcuts
+### Controls & Shortcuts
 
 | Key / Action | Effect |
 | :--- | :--- |
@@ -89,14 +67,28 @@ Intercept incoming alien code packets by typing each program line in strict sequ
 
 ---
 
-## Tech Stack
+## Verification & Testing
 
-- **HTML5 Canvas** (2D rendering loop, pixel-art sprite engine, particle & laser effects)
-- **Vanilla JavaScript** (Web Audio API synth SFX, `localStorage` persistence, custom syntax highlighter)
-- **Tailwind CSS** (CDN) + **Inter** & **JetBrains Mono** (ligatures disabled for exact keystroke rendering)
+- **Automated CI**: GitHub Actions (`.github/workflows/ci.yml`) validates HTML structure, runs `node --check` on all inline `<script>` blocks, and verifies the 9-language mission catalog on every push and pull request to `main`.
+- **Manual Smoke Test**: Open `high_matter.html` in a modern browser, launch a mission, and confirm Canvas rendering, keystroke matching, Web Audio SFX, and `localStorage` persistence work without console errors.
+
+---
+
+## Latest Release Highlights (`v0.1.0`)
+
+- Initial public release of **High-Matter** (`high_matter.html`) with 135 missions across 9 languages, 6 gameplay modes, 4 alien ship classes, tactical abilities, and an in-browser JS sandbox.
+- Added GitHub governance, Dependabot, security policy, MIT license, and automated HTML/JS CI validation.
+
+---
+
+## Roadmap
+
+- GitHub Pages deployment (`index.html` alias or workflow) for instant browser play
+- Additional mission packs and community-contributed language tracks
+- Expanded automated browser/DOM smoke tests in CI
 
 ---
 
 ## License
 
-MIT License — feel free to fork, customize, and share your own mission packs.
+[MIT License](LICENSE) — feel free to fork, customize, and share your own mission packs.
